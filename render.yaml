@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sushi-club
+    runtime: docker
+    plan: free
+    healthCheckPath: /
