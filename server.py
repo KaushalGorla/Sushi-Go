@@ -168,8 +168,13 @@ class Handler(BaseHTTPRequestHandler):
                 else: raise ValueError('Unknown action.')
                 self.send_json({'state':snapshot(r,p)})
         except (ValueError,TypeError,KeyError) as e: self.send_json({'error':str(e)},400)
-    def log_message(self,format,*args):
-        if '/api/state' not in (args[0] if args else ''): super().log_message(format,*args)
+    def log_message(self, format, *args):
+        if '/api/state' not in str(args[0] if args else ''):
+            super().log_message(format, *args)
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
 
 if __name__=='__main__':
     port=int(os.environ.get('PORT','8000')); print(f'Sushi room running on http://localhost:{port}',flush=True); ThreadingHTTPServer(('0.0.0.0',port),Handler).serve_forever()
